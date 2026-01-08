@@ -1,0 +1,62 @@
+/* assets/css/history.css */
+
+/* Khung chứa chính */
+.history-container { 
+    max-width: 96%; 
+    margin: 30px auto; 
+    padding: 40px; 
+    background: white; 
+    border-radius: 16px; 
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+}
+
+.history-header { 
+    display: flex; justify-content: space-between; align-items: center; 
+    margin-bottom: 30px; border-bottom: 2px solid #f1f5f9; padding-bottom: 20px;
+}
+
+.history-header h1 { font-size: 32px; color: #1e293b; margin: 0; font-weight: 800; }
+
+/* Bảng dữ liệu */
+.table-responsive { overflow-x: auto; }
+
+table { width: 100%; border-collapse: collapse; min-width: 900px; }
+
+th { 
+    background-color: #f1f5f9; color: #475569; font-weight: 700; text-transform: uppercase; 
+    font-size: 14px; padding: 20px; text-align: left; border-radius: 8px 8px 0 0;
+}
+
+td { padding: 20px; border-bottom: 1px solid #f1f5f9; color: #334155; font-size: 16px; vertical-align: middle; }
+
+tr:last-child td { border-bottom: none; }
+tr:hover { background-color: #f8fafc; transition: 0.2s; }
+
+/* Trạng thái (Badges) */
+.status-badge { padding: 8px 15px; border-radius: 30px; font-size: 14px; font-weight: 600; display: inline-block; min-width: 100px; text-align: center;}
+.status-pending { background-color: #fff7ed; color: #c2410c; }
+.status-confirmed { background-color: #f0fdf4; color: #15803d; }
+.status-cancelled { background-color: #fef2f2; color: #b91c1c; }
+.status-completed { background-color: #eff6ff; color: #1d4ed8; }
+
+/* Nút Hủy */
+.btn-cancel {
+    background-color: white; color: #ef4444; border: 1px solid #ef4444;
+    padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px;
+    transition: 0.2s;
+}
+.btn-cancel:hover { background-color: #ef4444; color: white; }
+
+/* Thông báo */
+.alert-box { margin-bottom: 20px; padding: 15px; border-radius: 8px; background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; font-weight: bold;}
+.alert-box.error { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+
+.empty-state { text-align: center; padding: 80px; color: #94a3b8; font-size: 18px; font-style: italic; }
+.service-info { font-size: 1.1em; font-weight: 700; color: #0f172a; margin-bottom: 5px; }
+
+/* Link thêm dịch vụ */
+.btn-add-new {
+    padding: 12px 25px; border-radius: 8px; font-size: 15px; text-decoration: none; display: inline-block;
+    background: #3B82F6; color: white; font-weight: bold;
+}
+.btn-add-new:hover { background: #2563eb; }

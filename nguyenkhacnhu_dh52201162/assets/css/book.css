@@ -1,0 +1,121 @@
+/* assets/css/book.css */
+
+.booking-container { 
+    max-width: 900px; 
+    margin: 40px auto; 
+    background: white; 
+    padding: 40px; 
+    border-radius: 16px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); 
+}
+
+.booking-header { 
+    border-bottom: 2px solid #f1f5f9; 
+    padding-bottom: 20px; 
+    margin-bottom: 30px; 
+}
+
+.booking-header h1 { 
+    font-size: 28px; 
+    color: #1e293b; 
+    margin-bottom: 10px; 
+}
+
+.booking-info { 
+    color: #64748b; 
+    font-size: 15px; 
+}
+
+.controls-row { 
+    display: flex; 
+    gap: 20px; 
+    flex-wrap: wrap; 
+    margin-bottom: 30px; 
+    align-items: flex-end;
+}
+
+.control-group { flex: 1; min-width: 200px; }
+.control-group label { display: block; font-weight: 600; color: #334155; margin-bottom: 8px; }
+.control-group select, .control-group input { 
+    width: 100%; padding: 12px; 
+    border: 1px solid #cbd5e1; 
+    border-radius: 8px; 
+    font-size: 15px; 
+    box-sizing: border-box; 
+}
+
+/* KHUNG CHỨA CÁC Ô GIỜ */
+.slot-container { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+.slot-button { 
+    display: inline-block; 
+    padding: 12px 20px; 
+    border-radius: 8px; 
+    text-align: center; 
+    text-decoration: none; 
+    transition: all 0.2s; 
+    font-weight: 600; 
+    font-size: 14px; 
+    border: 1px solid transparent; 
+    min-width: 130px; 
+    cursor: pointer;
+}
+
+/* Trạng thái Slot: Trống (Available) */
+.slot-button.available { 
+    background-color: #d1fae5; 
+    color: #065f46; 
+    border-color: #a7f3d0; 
+}
+.slot-button.available:hover { 
+    background-color: #10b981; 
+    color: white; 
+    border-color: #10b981; 
+    transform: translateY(-2px); 
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2); 
+}
+
+/* Trạng thái Slot: Không đủ giờ liên tiếp */
+.slot-button.disabled-slot { 
+    background-color: #f1f5f9; 
+    color: #cbd5e1; 
+    border-color: #e2e8f0; 
+    cursor: not-allowed; 
+    opacity: 0.7; 
+    text-decoration: line-through; 
+    pointer-events: none; 
+}
+
+/* Trạng thái Slot: Đã đặt hoặc Quá khứ */
+.slot-button.unavailable { 
+    background-color: #f1f5f9; 
+    color: #94a3b8; 
+    border-color: #e2e8f0; 
+    cursor: not-allowed; 
+    opacity: 0.8; 
+    pointer-events: none; 
+}
+
+/* Trạng thái Slot: Đang chọn */
+.selected-slot { 
+    background-color: #3B82F6 !important; 
+    color: white !important; 
+    border-color: #3B82F6 !important; 
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3); 
+}
+
+.error-msg { 
+    background: #fee2e2; color: #991b1b; 
+    padding: 12px; border-radius: 8px; 
+    margin-bottom: 20px; border: 1px solid #fca5a5; 
+}
+
+#submitButton { 
+    width: 100%; padding: 16px; font-size: 18px; 
+    margin-top: 30px; 
+    background: #3B82F6; color: white; 
+    border: none; border-radius: 10px; 
+    font-weight: bold; cursor: pointer; transition: 0.3s; 
+}
+#submitButton:disabled { background: #cbd5e1; cursor: not-allowed; }
+#submitButton:not(:disabled):hover { background: #2563eb; }

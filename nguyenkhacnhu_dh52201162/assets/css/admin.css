@@ -1,0 +1,332 @@
+/* assets/css/admin.css - PHIÊN BẢN MODERN 2024 */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Bảng màu hiện đại */
+    --primary: #4F46E5;       /* Tím xanh Indigo */
+    --primary-hover: #4338ca;
+    --bg-body: #F3F4F6;       /* Xám nhạt làm nền */
+    --bg-card: #FFFFFF;       /* Trắng tinh cho các khối */
+    --text-main: #1F2937;     /* Đen xám dịu mắt */
+    --text-light: #6B7280;    /* Xám nhạt cho text phụ */
+    --border: #E5E7EB;        /* Viền mỏng */
+    
+    /* Màu trạng thái */
+    --danger: #EF4444; 
+    --success: #10B981;
+    --warning: #F59E0B;
+
+    /* Đổ bóng "Soft Shadow" cao cấp */
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-size: 14px;
+    line-height: 1.6;
+    padding-bottom: 50px;
+}
+
+a { text-decoration: none; color: inherit; transition: 0.2s; }
+
+/* --- 1. HEADER --- */
+.admin-header {
+    background: var(--bg-card);
+    height: 70px;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 50;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+}
+
+.nav-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    color: var(--text-light);
+}
+.nav-btn:hover { background: #F9FAFB; color: var(--text-main); }
+.nav-btn.active { background: #EEF2FF; color: var(--primary); }
+.btn-logout { color: var(--danger); margin-left: 10px; }
+.btn-logout:hover { background: #FEF2F2; }
+
+/* --- 2. CONTAINER & TITLES --- */
+.container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+
+.page-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 25px;
+    letter-spacing: -0.025em;
+}
+
+/* --- 3. CARDS (KHỐI CHỨA) --- */
+.card {
+    background: var(--bg-card);
+    border-radius: 16px; /* Bo góc to */
+    box-shadow: var(--shadow);
+    padding: 30px;
+    margin-bottom: 30px;
+    border: 1px solid var(--border);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+    box-shadow: var(--shadow-hover); /* Nổi lên khi di chuột vào */
+}
+
+.card-header {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    display: flex; align-items: center; gap: 10px;
+}
+
+/* --- 4. FORMS (INPUT & BUTTONS) --- */
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #374151;
+    font-size: 13px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px; /* Bo tròn input */
+    font-size: 14px;
+    background: #F9FAFB;
+    transition: all 0.2s;
+}
+
+input:focus, select:focus {
+    background: #FFF;
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1); /* Hiệu ứng Glow xịn */
+}
+
+.btn-submit {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 15px;
+    box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.4);
+    transition: 0.2s;
+}
+.btn-submit:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px); /* Nảy lên nhẹ */
+}
+.btn-cancel { color: var(--text-light); font-weight: 600; margin-left: 15px; font-size: 13px; }
+.btn-cancel:hover { color: var(--danger); text-decoration: underline; }
+
+/* --- 5. TABLES (DANH SÁCH) --- */
+.table-wrapper {
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+table { width: 100%; border-collapse: collapse; background: white; }
+th {
+    background: #F9FAFB;
+    text-align: left;
+    padding: 18px 24px;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border);
+}
+td {
+    padding: 16px 24px;
+    border-bottom: 1px solid #F3F4F6;
+    vertical-align: middle;
+    color: #4B5563;
+}
+tr:hover { background: #F9FAFB; }
+tr:last-child td { border-bottom: none; }
+
+/* Badges & Actions */
+.badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+
+.action-row { display: flex; gap: 8px; }
+.btn-icon {
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px; border:none; cursor: pointer; transition: 0.2s;
+}
+.btn-edit { background: #FFF7ED; color: #D97706; } /* Cam nhạt */
+.btn-edit:hover { background: #FFEDD5; }
+.btn-del { background: #FEF2F2; color: #EF4444; } /* Đỏ nhạt */
+.btn-del:hover { background: #FEE2E2; }
+
+/* Alert Messages */
+.alert { padding: 15px; border-radius: 10px; margin-bottom: 25px; font-weight: 600; }
+.alert-success { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+.alert-error { background: #FEF2F2; color: #991B1B; border: 1px solid #FCA5A5; }
+/* --- MENU PHỤ (SUB-NAV) - PHẦN BỊ THIẾU --- */
+.sub-nav {
+    background: var(--bg-card);
+    padding: 0 40px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 30px; /* Tạo khoảng cách giữa các mục */
+}
+
+.sub-nav a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 15px 0;
+    border-bottom: 2px solid transparent; /* Viền dưới trong suốt */
+    transition: all 0.2s;
+    position: relative;
+    top: 1px; /* Để viền đè lên border bottom của nav */
+}
+
+.sub-nav a:hover {
+    color: var(--primary);
+}
+
+.sub-nav a.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary); /* Hiện viền màu khi đang ở trang đó */
+}
+
+/* Responsive cho điện thoại */
+@media (max-width: 768px) {
+    .sub-nav { padding: 0 20px; gap: 15px; overflow-x: auto; }
+    .sub-nav a { white-space: nowrap; }
+}
+/* --- BỔ SUNG: Layout Form 2 Cột (Dùng cho Users & Services) --- */
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Chia 2 cột đều nhau 50-50 */
+    gap: 25px; /* Khoảng cách giữa 2 cột */
+    margin-bottom: 15px;
+}
+
+/* Nút lưu có chiều rộng vừa phải */
+.btn-save-block {
+    width: auto;
+    min-width: 180px;
+    display: inline-block;
+}
+
+/* Responsive: Trên điện thoại sẽ tự về 1 cột dọc */
+@media (max-width: 768px) {
+    .form-grid-2 { grid-template-columns: 1fr; }
+    .btn-save-block { width: 100%; }
+}
+/* --- Style Nút Duyệt / Hủy / Thu Tiền (Dashboard) --- */
+.btn-action-group {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+/* 1. Nút Duyệt (Màu xanh lá) */
+.btn-approve {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: all 0.2s;
+}
+.btn-approve:hover {
+    background-color: #16a34a;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* 2. Nút Hủy (Màu đỏ) */
+.btn-reject {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: all 0.2s;
+}
+.btn-reject:hover {
+    background-color: #dc2626;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* 3. Nút Thu Tiền (Màu vàng cam) */
+.btn-money {
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); /* Màu cam vàng sang trọng */
+    color: #ffffff !important; /* Chữ màu trắng */
+    padding: 8px 16px;
+    border-radius: 30px; /* Bo tròn kiểu viên thuốc */
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px; /* Khoảng cách giữa icon và chữ */
+    border: none;
+    box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3); /* Đổ bóng nhẹ màu cam */
+    transition: all 0.3s ease;
+    white-space: nowrap; /* QUAN TRỌNG: Chống rớt dòng */
+}
+
+.btn-money:hover {
+    transform: translateY(-2px); /* Hiệu ứng nổi lên khi di chuột */
+    box-shadow: 0 6px 15px rgba(245, 158, 11, 0.5); /* Bóng đậm hơn */
+    background: linear-gradient(135deg, #fbbf24 0%, #b45309 100%);
+}
+
+.btn-money:active {
+    transform: translateY(0); /* Nhấn xuống khi click */
+}
